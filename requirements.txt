@@ -1,7 +1,12 @@
-streamlit>=1.36
+# PyTorch version CPU (plus légère, suffisante pour les embeddings)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit>=1.40
 pymupdf>=1.24
 langchain-text-splitters>=0.2
 sentence-transformers>=3.0
 chromadb>=0.5
 groq>=0.9
 python-dotenv>=1.0
+# Correctif sqlite pour ChromaDB sur les serveurs Linux (Streamlit Cloud)
+pysqlite3-binary; sys_platform == "linux"
